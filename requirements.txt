@@ -1,1 +1,12 @@
-cadquery-ocp>=7.9,<8
+# nxai runtime requirements (Python 3.12)
+# geometry kernel: OCP build of OpenCASCADE 8.0 (matches the perf numbers in AI-GUIDE)
+cadquery-ocp==8.0.1.1.0
+
+# GUI / viewport
+PySide6>=6.6
+
+# text ops (text_solid / text_engrave)
+fontTools>=4.50
+
+# AI client
+httpx>=0.27

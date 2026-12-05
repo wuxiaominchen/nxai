@@ -46,7 +46,7 @@ MCP 客户端配置：
 {
   "mcpServers": {
     "nxai": {
-      "command": "C:/Users/58201/AppData/Local/Programs/Python/Python312/python.exe",
+      "command": "<python.exe 的绝对路径>",
       "args": ["-m", "nxai.mcp_server"],
       "cwd": "D:/deepsekk AIgzq1"
     }
