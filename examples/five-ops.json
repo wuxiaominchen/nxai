@@ -1,0 +1,101 @@
+{
+  "name": "five-ops",
+  "features": [
+    {
+      "id": "f01",
+      "op": "primitive",
+      "label": "base",
+      "params": {
+        "type": "box",
+        "origin": [
+          -30,
+          -20,
+          0
+        ],
+        "dims": {
+          "length": 60,
+          "width": 40,
+          "height": 12
+        }
+      }
+    },
+    {
+      "id": "f02",
+      "op": "boss",
+      "label": "hex boss",
+      "params": {
+        "position": [
+          -15,
+          4,
+          12
+        ],
+        "diameter": 24,
+        "height": 14,
+        "shape": "hex"
+      }
+    },
+    {
+      "id": "f03",
+      "op": "taphole",
+      "label": "M8 tap",
+      "params": {
+        "position": [
+          -15,
+          4,
+          26
+        ],
+        "diameter": 8,
+        "pitch": 1.25,
+        "depth": 10
+      }
+    },
+    {
+      "id": "f04",
+      "op": "centerhole",
+      "label": "center hole",
+      "params": {
+        "position": [
+          20,
+          -14,
+          12
+        ],
+        "diameter": 4,
+        "angle_deg": 118,
+        "depth": 6,
+        "chamfer_d": 6
+      }
+    },
+    {
+      "id": "f05",
+      "op": "pocket",
+      "label": "rect pocket",
+      "params": {
+        "position": [
+          6,
+          -14,
+          12
+        ],
+        "length": 20,
+        "width": 10,
+        "depth": 4,
+        "type": "rect"
+      }
+    },
+    {
+      "id": "f06",
+      "op": "boss",
+      "label": "round boss",
+      "params": {
+        "position": [
+          20,
+          10,
+          12
+        ],
+        "diameter": 14,
+        "height": 8,
+        "shape": "round",
+        "top_fillet": 2
+      }
+    }
+  ]
+}

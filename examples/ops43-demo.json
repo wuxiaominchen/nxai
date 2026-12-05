@@ -1,0 +1,103 @@
+{
+  "features": [
+    {
+      "id": "f01",
+      "op": "primitive",
+      "params": {
+        "type": "box",
+        "origin": [
+          -45,
+          -30,
+          0
+        ],
+        "dims": {
+          "length": 90,
+          "width": 60,
+          "height": 10
+        }
+      }
+    },
+    {
+      "id": "f02",
+      "op": "shaft",
+      "params": {
+        "center": [
+          -25,
+          0,
+          10
+        ],
+        "segments": [
+          {
+            "diameter": 16,
+            "length": 12
+          },
+          {
+            "diameter": 24,
+            "length": 10
+          },
+          {
+            "diameter": 10,
+            "length": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "f03",
+      "op": "groove",
+      "params": {
+        "position": [
+          -25,
+          0,
+          18
+        ],
+        "width": 3,
+        "depth": 1.5
+      }
+    },
+    {
+      "id": "f04",
+      "op": "bolt",
+      "params": {
+        "center": [
+          20,
+          0,
+          10
+        ],
+        "shaft_diameter": 8,
+        "shaft_length": 26,
+        "head_across_flats": 13,
+        "head_height": 5.5,
+        "chamfer": 0.8
+      }
+    },
+    {
+      "id": "f05",
+      "op": "socket",
+      "params": {
+        "position": [
+          20,
+          0,
+          41.5
+        ],
+        "diameter": 6,
+        "depth": 4,
+        "head_diameter": 11,
+        "head_depth": 3
+      }
+    },
+    {
+      "id": "f06",
+      "op": "hole",
+      "params": {
+        "position": [
+          -38,
+          -22,
+          10
+        ],
+        "diameter": 6,
+        "depth": "through"
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "name": "ops59",
+  "features": [
+    {
+      "id": "f01",
+      "op": "cooling_fin",
+      "params": {
+        "corner": [
+          -60,
+          -40,
+          0
+        ],
+        "length": 80,
+        "width": 70,
+        "base_height": 6,
+        "fin_height": 22,
+        "fin_thickness": 2.5,
+        "fin_pitch": 9
+      },
+      "label": "散热片组"
+    },
+    {
+      "id": "f02",
+      "op": "honeycomb",
+      "params": {
+        "corner": [
+          -60,
+          -40,
+          6
+        ],
+        "length": 70,
+        "width": 60,
+        "height": 12,
+        "cell_size": 9,
+        "wall": 1.2
+      },
+      "label": "蜂窝孔板"
+    },
+    {
+      "id": "f03",
+      "op": "gusset",
+      "params": {
+        "origin": [
+          -60,
+          30,
+          6
+        ],
+        "leg_x": 30,
+        "leg_z": 26,
+        "thickness": 6
+      },
+      "label": "角撑"
+    },
+    {
+      "id": "f04",
+      "op": "spline_shaft",
+      "params": {
+        "center": [
+          30,
+          0,
+          0
+        ],
+        "major_diameter": 24,
+        "minor_diameter": 19,
+        "length": 45,
+        "splines": 6
+      },
+      "label": "花键轴"
+    },
+    {
+      "id": "f05",
+      "op": "ratchet",
+      "params": {
+        "center": [
+          30,
+          0,
+          0
+        ],
+        "outer_diameter": 56,
+        "thickness": 8,
+        "teeth": 12,
+        "tooth_depth": 6,
+        "bore": 10
+      },
+      "label": "棘轮"
+    },
+    {
+      "id": "f06",
+      "op": "sprocket",
+      "params": {
+        "center": [
+          30,
+          0,
+          30
+        ],
+        "pitch": 12.7,
+        "teeth": 15,
+        "roller_diameter": 8.5,
+        "thickness": 6,
+        "bore": 12
+      },
+      "label": "链轮"
+    }
+  ]
+}

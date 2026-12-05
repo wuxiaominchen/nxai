@@ -1,0 +1,82 @@
+{
+  "name": "ops94-text",
+  "features": [
+    {
+      "id": "f01",
+      "op": "primitive",
+      "params": {
+        "type": "box",
+        "origin": [
+          -50,
+          -35,
+          0
+        ],
+        "dims": {
+          "length": 100,
+          "width": 70,
+          "height": 10
+        }
+      }
+    },
+    {
+      "id": "f02",
+      "op": "fillet",
+      "params": {
+        "edges": {
+          "kind": "edge",
+          "where": {
+            "tag": "vertical"
+          },
+          "pick": "all"
+        },
+        "radius": 6
+      }
+    },
+    {
+      "id": "f03",
+      "op": "text_engrave",
+      "params": {
+        "text": "NX 逆向",
+        "position": [
+          0,
+          -14,
+          10
+        ],
+        "height": 9,
+        "depth": 1.2
+      }
+    },
+    {
+      "id": "f04",
+      "op": "text_solid",
+      "params": {
+        "text": "AI CAD",
+        "position": [
+          0,
+          12,
+          10
+        ],
+        "height": 8,
+        "depth": 2.2
+      }
+    },
+    {
+      "id": "f05",
+      "op": "plate_holes",
+      "params": {
+        "corner": [
+          -44,
+          -29,
+          0
+        ],
+        "length": 88,
+        "width": 58,
+        "height": 10,
+        "rows": 2,
+        "cols": 3,
+        "diameter": 6,
+        "margin": 6
+      }
+    }
+  ]
+}

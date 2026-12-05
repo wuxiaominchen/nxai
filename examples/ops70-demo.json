@@ -1,0 +1,76 @@
+{
+  "name": "ops70",
+  "features": [
+    {
+      "id": "f01",
+      "op": "tube_bend",
+      "params": {
+        "path": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            90,
+            0,
+            0
+          ],
+          [
+            90,
+            0,
+            90
+          ]
+        ],
+        "outer_diameter": 24,
+        "thickness": 2.5,
+        "corner_radius": 34
+      }
+    },
+    {
+      "id": "f02",
+      "op": "primitive",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          200,
+          0,
+          0
+        ],
+        "diameter": 24,
+        "height": 44
+      }
+    },
+    {
+      "id": "f03",
+      "op": "undercut",
+      "params": {
+        "position": [
+          200,
+          0,
+          41
+        ],
+        "diameter": 24,
+        "width": 3,
+        "depth": 1.5,
+        "angle_deg": 45
+      }
+    },
+    {
+      "id": "f04",
+      "op": "knurl_diamond",
+      "params": {
+        "position": [
+          200,
+          0,
+          30
+        ],
+        "diameter": 24,
+        "length": 14,
+        "pitch": 3.0,
+        "depth": 0.35,
+        "angle_deg": 30
+      }
+    }
+  ]
+}

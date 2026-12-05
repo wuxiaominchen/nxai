@@ -1,0 +1,34 @@
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# --- local runtime / logs ---
+*.log
+*.bak
+*.tmp
+.env
+config.local.json
+
+# --- heavy assets: ship via GitHub Releases, not the repo ---
+examples/*.step
+examples/*.stp
+examples/*.stl
+*.prt
+*.prt.*
+
+# --- internal work dirs (not for the public repo) ---
+_snap/
+_cmp/
+corpus_out/
+_snapshots/
+_diag/
+
+# --- encrypted packaging (retired) ---
+.vault/
+nxai_guard/
+nxai-secure/
+nxai-secure.*/

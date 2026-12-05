@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nxai viewport</title>
+<style>
+  html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#171a1f; }
+  #c { display:block; position:fixed; left:0; top:0; width:100%; height:100%; }
+  #hud {
+    position:fixed; left:12px; bottom:10px; color:#6d7684;
+    font:12px/1.6 "Consolas", "Microsoft YaHei", monospace; pointer-events:none;
+    text-shadow:0 1px 2px #000;
+  }
+  #hud b { color:#9fb4d0; font-weight:600; }
+  #empty {
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#3f4854; font:14px "Microsoft YaHei", sans-serif; pointer-events:none;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="empty">还没有模型 —— 建立特征后点「构建」</div>
+<div id="hud"><b>左键</b> 旋转　<b>中键/右键</b> 平移　<b>滚轮</b> 缩放</div>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

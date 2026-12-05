@@ -1,0 +1,609 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nxai.local/spec.schema.json",
+  "title": "nxai ModelSpec",
+  "description": "AI-native CAD model specification. Feed to cad.load or Engine.build.",
+  "type": "object",
+  "required": [
+    "name",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "nxai/1"
+    },
+    "name": {
+      "type": "string"
+    },
+    "units": {
+      "type": "string",
+      "enum": [
+        "mm",
+        "inch"
+      ],
+      "default": "mm"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/assertion"
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/feature"
+      }
+    }
+  },
+  "definitions": {
+    "feature": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "unique; auto f01.. if omitted"
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "primitive",
+            "extrude",
+            "revolve",
+            "boolean",
+            "fillet",
+            "chamfer",
+            "shell",
+            "hole",
+            "pocket",
+            "pattern"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "suppressed": {
+          "type": "boolean",
+          "default": false
+        },
+        "params": {
+          "type": "object"
+        },
+        "boolean": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "unite",
+                "subtract",
+                "intersect",
+                "none"
+              ]
+            },
+            "target": {
+              "$ref": "#/definitions/selector"
+            }
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/assertion"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "primitive"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "box",
+                      "cylinder",
+                      "sphere",
+                      "cone"
+                    ]
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "box",
+                      "cylinder",
+                      "sphere",
+                      "cone"
+                    ]
+                  },
+                  "origin": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "dims": {
+                    "type": "object"
+                  },
+                  "length": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "dz": {
+                    "type": "number"
+                  },
+                  "diameter": {
+                    "type": "number"
+                  },
+                  "bottom_diameter": {
+                    "type": "number"
+                  },
+                  "top_diameter": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "hole"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": [
+                  "diameter"
+                ],
+                "properties": {
+                  "position": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      {
+                        "const": "center"
+                      }
+                    ]
+                  },
+                  "at": {
+                    "$ref": "#/definitions/selector"
+                  },
+                  "axis": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "diameter": {
+                    "type": "number"
+                  },
+                  "depth": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "const": "through"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "through": {
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "simple",
+                      "counterbore",
+                      "countersink"
+                    ]
+                  },
+                  "cbore": {
+                    "type": "object",
+                    "properties": {
+                      "diameter": {
+                        "type": "number"
+                      },
+                      "depth": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "csink": {
+                    "type": "object",
+                    "properties": {
+                      "diameter": {
+                        "type": "number"
+                      },
+                      "angle_deg": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "pattern"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "linear",
+                      "circular",
+                      "mirror"
+                    ]
+                  },
+                  "target": {
+                    "type": "string",
+                    "enum": [
+                      "feature",
+                      "body"
+                    ],
+                    "default": "feature"
+                  },
+                  "params": {
+                    "type": "object",
+                    "properties": {
+                      "direction": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 2
+                      },
+                      "pitch": {
+                        "type": "number"
+                      },
+                      "axis_point": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "axis_dir": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "angle_deg": {
+                        "type": "number"
+                      },
+                      "plane_point": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "plane_normal": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "fillet"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": [
+                  "edges",
+                  "radius"
+                ],
+                "properties": {
+                  "edges": {
+                    "$ref": "#/definitions/selectorOrList"
+                  },
+                  "radius": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "chamfer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": [
+                  "edges",
+                  "distance"
+                ],
+                "properties": {
+                  "edges": {
+                    "$ref": "#/definitions/selectorOrList"
+                  },
+                  "distance": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "shell"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "required": [
+                  "faces",
+                  "thickness"
+                ],
+                "properties": {
+                  "faces": {
+                    "$ref": "#/definitions/selectorOrList"
+                  },
+                  "thickness": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "selectorOrList": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/selector"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/selector"
+          }
+        }
+      ]
+    },
+    "selector": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "face",
+            "edge",
+            "body"
+          ]
+        },
+        "where": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "surface": {
+              "type": "string",
+              "enum": [
+                "plane",
+                "cylinder",
+                "cone",
+                "sphere",
+                "torus",
+                "bspline",
+                "line",
+                "circle"
+              ]
+            },
+            "normal": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "normal_z": {
+              "type": "number",
+              "enum": [
+                -1,
+                0,
+                1
+              ]
+            },
+            "radius": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "area_min": {
+              "type": "number"
+            },
+            "length_min": {
+              "type": "number"
+            },
+            "closed": {
+              "type": "boolean"
+            },
+            "tag": {
+              "type": "string",
+              "enum": [
+                "top",
+                "bottom",
+                "cyl",
+                "planar",
+                "vertical",
+                "horizontal",
+                "circular"
+              ]
+            },
+            "tags_any": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "centroid_z": {
+              "type": "number"
+            },
+            "centroid_near": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "pick": {
+          "type": "string",
+          "enum": [
+            "all",
+            "first",
+            "largest",
+            "smallest",
+            "index"
+          ]
+        },
+        "index": {
+          "type": "integer"
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "bbox",
+            "volume",
+            "distance",
+            "face_count",
+            "edge_count",
+            "watertight"
+          ]
+        },
+        "expected": {},
+        "tol": {
+          "type": "number",
+          "default": 0.001
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/selector"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "name": "ops65",
+  "features": [
+    {
+      "id": "f01",
+      "op": "primitive",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          70,
+          0,
+          0
+        ],
+        "diameter": 60,
+        "height": 26
+      },
+      "label": "齿圈胚"
+    },
+    {
+      "id": "f02",
+      "op": "internal_gear",
+      "params": {
+        "position": [
+          70,
+          0,
+          26
+        ],
+        "teeth": 18,
+        "module": 2,
+        "depth": 12
+      },
+      "label": "内齿圈"
+    },
+    {
+      "id": "f03",
+      "op": "primitive",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          -70,
+          0,
+          0
+        ],
+        "diameter": 44,
+        "height": 30
+      },
+      "label": "花键胚"
+    },
+    {
+      "id": "f04",
+      "op": "spline_hub",
+      "params": {
+        "position": [
+          -70,
+          0,
+          30
+        ],
+        "major_diameter": 24,
+        "minor_diameter": 19,
+        "depth": 30,
+        "splines": 6
+      },
+      "label": "内花键孔"
+    },
+    {
+      "id": "f05",
+      "op": "dome",
+      "params": {
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "diameter": 50,
+        "height": 14
+      },
+      "label": "球冠"
+    },
+    {
+      "id": "f06",
+      "op": "bend_plate",
+      "params": {
+        "origin": [
+          20,
+          -40,
+          0
+        ],
+        "length": 70,
+        "width": 55,
+        "thickness": 3,
+        "bend_height": 26,
+        "bend_at": "x-"
+      },
+      "label": "折弯板"
+    },
+    {
+      "id": "f07",
+      "op": "rib_net",
+      "params": {
+        "origin": [
+          -70,
+          -40,
+          0
+        ],
+        "length": 60,
+        "width": 55,
+        "plate_thickness": 3,
+        "rib_height": 14,
+        "rib_thickness": 3,
+        "pitch": 20
+      },
+      "label": "网格筋"
+    },
+    {
+      "id": "f08",
+      "op": "timing_pulley",
+      "params": {
+        "center": [
+          0,
+          40,
+          0
+        ],
+        "pitch": 8,
+        "teeth": 22,
+        "belt_width": 14,
+        "groove_depth": 3,
+        "bore": 10
+      },
+      "label": "同步带轮"
+    }
+  ]
+}

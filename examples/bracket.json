@@ -1,0 +1,132 @@
+{
+  "schema": "nxai/1",
+  "name": "bracket",
+  "units": "mm",
+  "features": [
+    {
+      "id": "f01",
+      "op": "primitive",
+      "label": "base plate",
+      "params": {
+        "type": "box",
+        "origin": [
+          -30,
+          -20,
+          0
+        ],
+        "dims": {
+          "length": 60,
+          "width": 40,
+          "height": 12
+        }
+      }
+    },
+    {
+      "id": "f02",
+      "op": "fillet",
+      "label": "4 corner rounds R8",
+      "params": {
+        "radius": 8,
+        "edges": {
+          "kind": "edge",
+          "where": {
+            "tag": "vertical"
+          },
+          "pick": "all"
+        }
+      },
+      "assertions": [
+        {
+          "kind": "bbox",
+          "expected": [
+            60,
+            40,
+            12
+          ],
+          "tol": 0.02
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "op": "hole",
+      "label": "center bore D18",
+      "params": {
+        "position": [
+          0,
+          0,
+          12
+        ],
+        "diameter": 18,
+        "depth": "through",
+        "type": "simple"
+      }
+    },
+    {
+      "id": "f04",
+      "op": "hole",
+      "label": "2 mounting holes D6",
+      "params": {
+        "position": [
+          -22,
+          0,
+          12
+        ],
+        "diameter": 6,
+        "depth": "through",
+        "type": "simple"
+      }
+    },
+    {
+      "id": "f05",
+      "op": "hole",
+      "label": "mounting hole D6",
+      "params": {
+        "position": [
+          22,
+          0,
+          12
+        ],
+        "diameter": 6,
+        "depth": "through",
+        "type": "simple"
+      }
+    },
+    {
+      "id": "f06",
+      "op": "primitive",
+      "label": "boss D24 h8",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          0,
+          0,
+          12
+        ],
+        "dims": {
+          "diameter": 24,
+          "height": 8
+        }
+      },
+      "boolean": {
+        "op": "unite"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "bbox",
+      "expected": [
+        60,
+        40,
+        20
+      ],
+      "tol": 0.05
+    },
+    {
+      "kind": "face_count",
+      "expected": 0,
+      "tol": 1000000000
+    }
+  ]
+}

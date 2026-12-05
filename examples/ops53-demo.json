@@ -1,0 +1,106 @@
+{
+  "name": "ops53",
+  "features": [
+    {
+      "id": "f01",
+      "op": "plate_holes",
+      "params": {
+        "corner": [
+          -110,
+          -40,
+          0
+        ],
+        "length": 100,
+        "width": 80,
+        "height": 12,
+        "rows": 2,
+        "cols": 2,
+        "diameter": 9,
+        "margin": 14
+      },
+      "label": "孔阵底板"
+    },
+    {
+      "id": "f02",
+      "op": "rack",
+      "params": {
+        "origin": [
+          10,
+          -10,
+          0
+        ],
+        "length": 88,
+        "width": 20,
+        "height": 9,
+        "module": 2,
+        "teeth": 13,
+        "pressure_angle_deg": 20
+      },
+      "label": "齿条"
+    },
+    {
+      "id": "f03",
+      "op": "bushing",
+      "params": {
+        "center": [
+          -60,
+          0,
+          12
+        ],
+        "outer_diameter": 34,
+        "inner_diameter": 22,
+        "length": 26,
+        "flange_diameter": 48,
+        "flange_thickness": 6
+      },
+      "label": "法兰衬套"
+    },
+    {
+      "id": "f04",
+      "op": "arc_slot",
+      "params": {
+        "position": [
+          -60,
+          0,
+          12
+        ],
+        "radius": 15,
+        "width": 7,
+        "depth": 6,
+        "start_deg": 0,
+        "end_deg": 130,
+        "segments": 24
+      },
+      "label": "弧形槽"
+    },
+    {
+      "id": "f05",
+      "op": "hole",
+      "params": {
+        "position": [
+          10,
+          0,
+          12
+        ],
+        "diameter": 8,
+        "depth": 12
+      },
+      "label": "中部通孔"
+    },
+    {
+      "id": "f06",
+      "op": "fillet",
+      "params": {
+        "edges": {
+          "kind": "edge",
+          "where": {
+            "tag": "vertical"
+          },
+          "pick": "all"
+        },
+        "radius": 3
+      },
+      "label": "竖棱倒圆"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "features": [
+    {
+      "id": "f01",
+      "op": "plate_holes",
+      "params": {
+        "corner": [
+          -40,
+          -30,
+          0
+        ],
+        "length": 80,
+        "width": 60,
+        "height": 10,
+        "rows": 2,
+        "cols": 3,
+        "diameter": 8,
+        "margin": 12
+      }
+    },
+    {
+      "id": "f02",
+      "op": "tee_slot",
+      "params": {
+        "position": [
+          0,
+          0,
+          10
+        ],
+        "top_width": 12,
+        "depth": 6,
+        "bottom_width": 20,
+        "bottom_depth": 10,
+        "length": 70
+      }
+    },
+    {
+      "id": "f03",
+      "op": "pulley_v",
+      "params": {
+        "center": [
+          0,
+          0,
+          60
+        ],
+        "outer_diameter": 70,
+        "width": 36,
+        "bore": 18,
+        "grooves": 3,
+        "groove_pitch": 11,
+        "groove_depth": 7,
+        "angle_deg": 38
+      }
+    },
+    {
+      "id": "f04",
+      "op": "shaft",
+      "params": {
+        "center": [
+          70,
+          0,
+          0
+        ],
+        "segments": [
+          {
+            "diameter": 16,
+            "length": 30
+          },
+          {
+            "diameter": 12,
+            "length": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "f05",
+      "op": "flats",
+      "params": {
+        "position": [
+          70,
+          0,
+          32
+        ],
+        "diameter": 12,
+        "across_flats": 10,
+        "length": 14
+      }
+    },
+    {
+      "id": "f06",
+      "op": "dovetail",
+      "params": {
+        "position": [
+          0,
+          -20,
+          10
+        ],
+        "top_width": 10,
+        "bottom_width": 16,
+        "depth": 7,
+        "length": 76
+      }
+    }
+  ]
+}

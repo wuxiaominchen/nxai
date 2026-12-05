@@ -1,0 +1,34 @@
+{
+  "name": "screw-M10",
+  "units": "mm",
+  "features": [
+    {
+      "id": "f01",
+      "op": "primitive",
+      "label": "shank",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "diameter": 8.2,
+        "height": 20
+      }
+    },
+    {
+      "id": "f02",
+      "op": "thread",
+      "params": {
+        "position": "center",
+        "diameter": 10,
+        "pitch": 1.5,
+        "length": 18,
+        "depth": 0.9,
+        "type": "external",
+        "handed": "right"
+      }
+    }
+  ]
+}

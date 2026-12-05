@@ -1,0 +1,143 @@
+{
+  "name": "coupling-star",
+  "units": "mm",
+  "features": [
+    {
+      "id": "f01",
+      "op": "primitive",
+      "label": "底台阶 Ø21.5×0.5",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "dims": {
+          "diameter": 21.5,
+          "height": 0.5
+        }
+      }
+    },
+    {
+      "id": "f02",
+      "op": "primitive",
+      "label": "主体 Ø23.5×5",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          0,
+          0,
+          0.5
+        ],
+        "dims": {
+          "diameter": 23.5,
+          "height": 5
+        }
+      }
+    },
+    {
+      "id": "f03",
+      "op": "hole",
+      "label": "梅花槽刀 Ø8 @45°",
+      "params": {
+        "position": [
+          9.1924,
+          9.1924,
+          5.5
+        ],
+        "diameter": 8,
+        "depth": 3.5
+      }
+    },
+    {
+      "id": "f04",
+      "op": "pattern",
+      "label": "四等分",
+      "params": {
+        "kind": "circular",
+        "params": {
+          "axis_point": [
+            0,
+            0,
+            0
+          ],
+          "axis_dir": [
+            0,
+            0,
+            1
+          ],
+          "count": 4,
+          "angle_deg": 360
+        },
+        "target": "feature"
+      }
+    },
+    {
+      "id": "f05",
+      "op": "hole",
+      "label": "Ø6 通孔",
+      "params": {
+        "position": [
+          0,
+          0,
+          5.5
+        ],
+        "diameter": 6,
+        "depth": "through"
+      }
+    },
+    {
+      "id": "f06",
+      "op": "pocket",
+      "label": "Ø10 沉孔深1.5",
+      "params": {
+        "position": [
+          0,
+          0,
+          5.5
+        ],
+        "diameter": 10,
+        "depth": 1.5,
+        "type": "simple"
+      }
+    },
+    {
+      "id": "f07",
+      "op": "chamfer",
+      "label": "顶缘 C0.5",
+      "params": {
+        "edges": {
+          "kind": "edge",
+          "where": {
+            "radius": [
+              11.5,
+              12
+            ]
+          },
+          "pick": "all"
+        },
+        "distance": 0.5
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "volume",
+      "expected": 1907.17,
+      "tol": 5
+    },
+    {
+      "kind": "bbox",
+      "expected": [
+        -11.75,
+        -11.75,
+        0,
+        11.75,
+        11.75,
+        5.5
+      ],
+      "tol": 0.05
+    }
+  ]
+}

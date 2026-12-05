@@ -1,0 +1,64 @@
+{
+  "name": "ops72",
+  "features": [
+    {
+      "id": "f01",
+      "op": "gear_helical",
+      "params": {
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "teeth": 20,
+        "module": 2,
+        "thickness": 12,
+        "pressure_angle_deg": 20,
+        "bore": 10,
+        "helix_angle_deg": 20,
+        "layers": 8
+      }
+    },
+    {
+      "id": "f02",
+      "op": "primitive",
+      "params": {
+        "type": "cylinder",
+        "origin": [
+          120,
+          0,
+          0
+        ],
+        "diameter": 56,
+        "height": 40
+      }
+    },
+    {
+      "id": "f03",
+      "op": "hole",
+      "params": {
+        "position": [
+          120,
+          0,
+          0
+        ],
+        "diameter": 40,
+        "depth": 40
+      }
+    },
+    {
+      "id": "f04",
+      "op": "circlip_groove",
+      "params": {
+        "position": [
+          120,
+          0,
+          20
+        ],
+        "diameter": 40,
+        "width": 1.5,
+        "depth": 1.5
+      }
+    }
+  ]
+}

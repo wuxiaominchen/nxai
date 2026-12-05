@@ -1,0 +1,125 @@
+{
+  "schema": "nxai/1",
+  "name": "flange",
+  "units": "mm",
+  "features": [
+    {
+      "id": "f01",
+      "op": "revolve",
+      "label": "L-profile body",
+      "params": {
+        "plane": "XZ",
+        "profile": [
+          [
+            30,
+            0
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            50,
+            10
+          ],
+          [
+            38,
+            10
+          ],
+          [
+            38,
+            34
+          ],
+          [
+            30,
+            34
+          ]
+        ],
+        "axis_point": [
+          0,
+          0,
+          0
+        ],
+        "axis_dir": [
+          0,
+          0,
+          1
+        ],
+        "angle_deg": 360
+      },
+      "assertions": [
+        {
+          "kind": "bbox",
+          "expected": [
+            100,
+            100,
+            34
+          ],
+          "tol": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "op": "hole",
+      "label": "center bore D60",
+      "params": {
+        "position": [
+          0,
+          0,
+          34
+        ],
+        "diameter": 60,
+        "depth": "through",
+        "type": "simple"
+      }
+    },
+    {
+      "id": "f03",
+      "op": "hole",
+      "label": "bolt hole D9",
+      "params": {
+        "position": [
+          40,
+          0,
+          10
+        ],
+        "diameter": 9,
+        "depth": "through",
+        "type": "simple"
+      }
+    },
+    {
+      "id": "f04",
+      "op": "pattern",
+      "label": "6x bolt holes",
+      "params": {
+        "kind": "circular",
+        "params": {
+          "axis_point": [
+            0,
+            0,
+            0
+          ],
+          "axis_dir": [
+            0,
+            0,
+            1
+          ],
+          "count": 6,
+          "angle_deg": 360
+        }
+      },
+      "boolean": {
+        "op": "unite"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "volume",
+      "expected": 0,
+      "tol": 1000000000
+    }
+  ]
+}

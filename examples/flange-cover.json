@@ -1,0 +1,296 @@
+{
+  "schema": "nxai/1",
+  "name": "flange-cover",
+  "units": "mm",
+  "features": [
+    {
+      "id": "f01",
+      "op": "sketch",
+      "label": "80x80 R8 outline",
+      "params": {
+        "points": [
+          [
+            8,
+            0
+          ],
+          [
+            71.1,
+            -0.6
+          ],
+          [
+            80.9,
+            -7.2
+          ],
+          [
+            79.3,
+            -71.4
+          ],
+          [
+            72.2,
+            -79.1
+          ],
+          [
+            8.4,
+            -80.9
+          ],
+          [
+            -0.8,
+            -72.3
+          ],
+          [
+            -0.9,
+            -7.6
+          ]
+        ],
+        "constraints": [
+          {
+            "c": "fix",
+            "p": 0
+          },
+          {
+            "c": "horizontal",
+            "p": [
+              0,
+              1
+            ]
+          },
+          {
+            "c": "distance",
+            "p": [
+              0,
+              1
+            ],
+            "v": 64
+          },
+          {
+            "c": "dx",
+            "p": [
+              1,
+              2
+            ],
+            "v": 8
+          },
+          {
+            "c": "dy",
+            "p": [
+              1,
+              2
+            ],
+            "v": -8
+          },
+          {
+            "c": "vertical",
+            "p": [
+              2,
+              3
+            ]
+          },
+          {
+            "c": "distance",
+            "p": [
+              2,
+              3
+            ],
+            "v": 64
+          },
+          {
+            "c": "dx",
+            "p": [
+              3,
+              4
+            ],
+            "v": -8
+          },
+          {
+            "c": "dy",
+            "p": [
+              3,
+              4
+            ],
+            "v": -8
+          },
+          {
+            "c": "horizontal",
+            "p": [
+              4,
+              5
+            ]
+          },
+          {
+            "c": "distance",
+            "p": [
+              4,
+              5
+            ],
+            "v": 64
+          },
+          {
+            "c": "dx",
+            "p": [
+              5,
+              6
+            ],
+            "v": -8
+          },
+          {
+            "c": "dy",
+            "p": [
+              5,
+              6
+            ],
+            "v": 8
+          },
+          {
+            "c": "vertical",
+            "p": [
+              6,
+              7
+            ]
+          },
+          {
+            "c": "distance",
+            "p": [
+              6,
+              7
+            ],
+            "v": 64
+          },
+          {
+            "c": "dx",
+            "p": [
+              7,
+              0
+            ],
+            "v": 8
+          },
+          {
+            "c": "dy",
+            "p": [
+              7,
+              0
+            ],
+            "v": 8
+          }
+        ],
+        "arcs": [
+          {
+            "from": 1,
+            "to": 2,
+            "center": [
+              72,
+              -8
+            ]
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "center": [
+              72,
+              -72
+            ]
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "center": [
+              8,
+              -72
+            ]
+          },
+          {
+            "from": 7,
+            "to": 0,
+            "center": [
+              8,
+              -8
+            ]
+          }
+        ],
+        "plane": "XY",
+        "height": 10
+      }
+    },
+    {
+      "id": "f02",
+      "op": "boss",
+      "label": "hub D30",
+      "params": {
+        "position": [
+          40,
+          -40,
+          10
+        ],
+        "diameter": 30,
+        "height": 6,
+        "shape": "round"
+      }
+    },
+    {
+      "id": "f03",
+      "op": "oring",
+      "label": "oring groove R14",
+      "params": {
+        "position": [
+          40,
+          -40,
+          16
+        ],
+        "main_radius": 11,
+        "width": 4,
+        "depth": 2.5
+      }
+    },
+    {
+      "id": "f04",
+      "op": "hole",
+      "label": "bore D14",
+      "params": {
+        "position": [
+          40,
+          -40,
+          16
+        ],
+        "diameter": 14,
+        "through": true
+      }
+    },
+    {
+      "id": "f05",
+      "op": "taphole",
+      "label": "M6 x4",
+      "params": {
+        "position": [
+          40,
+          -15,
+          10
+        ],
+        "diameter": 6,
+        "pitch": 1,
+        "depth": 8
+      }
+    },
+    {
+      "id": "f06",
+      "op": "pattern",
+      "label": "circular x4",
+      "params": {
+        "kind": "circular",
+        "params": {
+          "axis_point": [
+            40,
+            -40,
+            0
+          ],
+          "axis_dir": [
+            0,
+            0,
+            1
+          ],
+          "count": 4,
+          "angle_deg": 360
+        },
+        "target": "feature"
+      }
+    }
+  ]
+}

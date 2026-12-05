@@ -1,0 +1,79 @@
+{
+  "name": "ops67",
+  "features": [
+    {
+      "id": "f01",
+      "op": "louver",
+      "params": {
+        "corner": [
+          -120,
+          -40,
+          0
+        ],
+        "length": 120,
+        "width": 80,
+        "height": 20,
+        "frame": 5,
+        "blades": 6,
+        "blade_thickness": 1.5,
+        "angle_deg": 30
+      }
+    },
+    {
+      "id": "f02",
+      "op": "primitive",
+      "params": {
+        "type": "box",
+        "origin": [
+          0,
+          -40,
+          0
+        ],
+        "dims": {
+          "length": 100,
+          "width": 60,
+          "height": 12
+        }
+      }
+    },
+    {
+      "id": "f03",
+      "op": "pocket_array",
+      "params": {
+        "position": [
+          10,
+          -34,
+          12
+        ],
+        "length": 16,
+        "width": 12,
+        "depth": 6,
+        "rows": 2,
+        "cols": 3,
+        "gap_x": 6,
+        "gap_y": 6,
+        "type": "rect"
+      }
+    },
+    {
+      "id": "f04",
+      "op": "pocket_array",
+      "params": {
+        "position": [
+          0,
+          -34,
+          12
+        ],
+        "length": 14,
+        "width": 14,
+        "depth": 4,
+        "rows": 1,
+        "cols": 4,
+        "gap_x": 6,
+        "gap_y": 0,
+        "type": "circle",
+        "diameter": 10
+      }
+    }
+  ]
+}
